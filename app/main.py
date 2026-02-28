@@ -18,7 +18,11 @@ def get_db():
     finally:
         db.close()
 
+@app.get("/")
+def root():
+    return {"status": "running"}
 
+    
 @app.post("/identify", response_model=IdentifyResponse)
 def identify(request: IdentifyRequest, db: Session = Depends(get_db)):
     return identify_contact(db, request.email, request.phoneNumber)
